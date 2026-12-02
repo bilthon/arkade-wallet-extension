@@ -17,7 +17,11 @@
     "compile": "tsc --noEmit",
     "postinstall": "wxt prepare",
     "test": "vitest run",
-    "test:webapp": "vite --config dev/vite.config.ts"
+    "test:webapp": "vite --config dev/vite.config.ts",
+    "browser:install": "PLAYWRIGHT_BROWSERS_PATH=.local/playwright-browsers playwright install chromium",
+    "browser:unit": "node --test dev/browser-automation/harness.test.mjs",
+    "browser:test": "PLAYWRIGHT_BROWSERS_PATH=.local/playwright-browsers playwright test",
+    "browser:open": "PLAYWRIGHT_BROWSERS_PATH=.local/playwright-browsers node dev/browser-automation/open.mjs"
   },
   "dependencies": {
     "@arkade-os/boltz-swap": "0.3.44",
@@ -29,6 +33,7 @@
     "react-dom": "19.2.7"
   },
   "devDependencies": {
+    "@playwright/test": "1.65.2",
     "@types/react": "19.2.17",
     "@types/react-dom": "19.2.3",
     "@wxt-dev/module-react": "1.2.2",
